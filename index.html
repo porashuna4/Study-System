@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; connect-src https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.groq.com https://api.tavily.com https://api.exa.ai https://en.wikipedia.org https://bn.wikipedia.org https://api.github.com https://dl.dropboxusercontent.com https://porashuna4.github.io https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob: https://cdn.jsdelivr.net; media-src blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<script>/*UPD-BOOT v12.24: start the newest signed update kept on this device (see upd.js)*/(function(){try{if(window.__UPD||/noup/.test(location.hash))return;var B='12.50',v=localStorage.getItem('upd_v');if(!v)return;
+<script>/*UPD-BOOT v12.24: start the newest signed update kept on this device (see upd.js)*/(function(){try{if(window.__UPD||/noup/.test(location.hash))return;var B='12.51',v=localStorage.getItem('upd_v');if(!v)return;
 var c=function(a,b){a=a.split('.');b=b.split('.');for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d}return 0};if(c(v,B)<=0)return;
 if(localStorage.getItem('upd_try')===v){localStorage.setItem('upd_bad',v);localStorage.removeItem('upd_v');localStorage.removeItem('upd_html');localStorage.removeItem('upd_try');return}
 var h=localStorage.getItem('upd_html');if(!h)return;localStorage.setItem('upd_try',v);window.__UPD=v;document.write(h+'<plaintext style="display:none">')}catch(e){}})()</script>
@@ -1805,7 +1805,7 @@ V.system=()=>{const g=S.set.goals,k=S.set.key;if(!k)SYSO.add('gem');
  <button class="btn w" style="margin-top:12px" data-act="saveSet">Save</button>${hint('New goals apply from tomorrow’s quest (or now if today’s is not claimed).','When do goals change?')}`)
  +sec('bak','Backup, sync & updates',(S.set.ghtok?'sync on':''),`<div class="row"><button class="btn" style="flex:1" data-act="exp">Copy backup</button><button class="btn" style="flex:1" data-act="imp">Restore</button></div>${typeof syGhSec==='function'?syGhSec():''}${typeof updLine==='function'?updLine():''}
  <button class="btn rd w" style="margin-top:10px" data-act="reset">Reset all progress</button>${hint('Copies your progress (levels, quests, cards, notes, mistakes — not book text, never your key) as a code you can save in a note.')}`)
- +scienceCard()+`<p class="sm" style="text-align:center">THE SYSTEM v12.50 · offline-first · no music · no images of living beings</p>`};
+ +scienceCard()+`<p class="sm" style="text-align:center">THE SYSTEM v12.51 · offline-first · no music · no images of living beings</p>`};
 function energyBox(){const E=energy(),nm=models().length;if(!nm)return '<p class="sm" style="text-align:center">Models not loaded yet · tap Re-test.</p>';
  return `<div class="sm" style="margin:8px 0 4px;letter-spacing:.14em">AI ENERGY · TODAY</div>${E.map(e=>{const p=e.tot?e.left/e.tot*100:0;return `<div class="en"><span>${TIER_N[e.t]}</span><div class="bar ${e.t===1?'g':e.t===2?'':'v'}"><i style="width:${p}%"></i></div><b>${e.n?e.left.toLocaleString():'—'}</b></div>`}).join('')}
  <div class="en"><span>Web search</span><div class="bar"><i style="width:${Math.min(100,webLeft()/40*100)}%"></i></div><b>${searchModels().length?webLeft():'—'}</b></div>
@@ -1999,7 +1999,7 @@ const VLOG=(()=>{try{return JSON.parse(localStorage.getItem('sys_vlog')||'[]')||
 function vlog(m){try{const d=new Date(),t=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');m=String(m).slice(0,150);const last=VLOG[VLOG.length-1];
  if(last&&last.m===m){last.n=(last.n||1)+1;last.t=t}else VLOG.push({t,m});if(VLOG.length>120)VLOG.splice(0,VLOG.length-120);
  clearTimeout(vlog.T);vlog.T=setTimeout(()=>{try{localStorage.setItem('sys_vlog',JSON.stringify(VLOG))}catch(e){}},800)}catch(e){}}
-const APPV='12.50';
+const APPV='12.51';
 const vlogText=()=>'THE SYSTEM v'+APPV+' voice log\n'+(VLOG.map(x=>x.t+' '+x.m+(x.n>1?' ×'+x.n:'')).join('\n')||'(empty)');
 /* her words in the chat: a bubble appears the moment a sentence is accepted ("🎙 …") and is filled with her words as soon as they are known */
 function meSet(inp,hd){if(!inp||!inp.audio)return;const t=String(hd||inp.said||'').trim();
@@ -5285,65 +5285,131 @@ async function oaiCheck(){OAI.st.chk='…';oaiPaint();const r=[];
   if(navigator.gpu){const a=await navigator.gpu.requestAdapter();if(!a)r.push('GPU adapter: none (WebGPU is switched off or unsupported here)');else{const i=a.info||{};r.push('GPU: '+([i.vendor,i.architecture,i.device].filter(Boolean).join(' ')||'unknown'));r.push('shader-f16: '+(a.features.has('shader-f16')?'yes':'no'));r.push('Max buffer: '+gb(a.limits.maxBufferSize||0))}}
   if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();r.push('Free storage for the app: about '+gb((e.quota||0)-(e.usage||0)))}
   if(navigator.deviceMemory)r.push('RAM (reported): '+navigator.deviceMemory+' GB or more');
-  const m=await oaiMeta();r.push('Model on this device: '+(m&&m.done?'yes, '+gb(m.size):'no'));
+  const m=await oaiMeta();r.push('Model on this device: '+(m&&m.done?'yes, '+(oaiKind(m)==='std'?'standard':'web')+' build, '+gb(m.size):'no'));r.push('Working setting: '+(oaiPlanLabel(oaiSaved())||'not found yet'));
   OAI.st.ok=!!navigator.gpu}catch(e){r.push('Check failed: '+(e.message||e))}
  OAI.st.chk=r.join('\n');oaiPaint()}
 
 async function oaiLib(){if(OAI.L)return OAI.L;oaiLog('Loading the AI runtime…');const L=await import(OAI.CDN+'/+esm');await L.loadLiteRtLm(OAI.CDN+'/wasm/');OAI.L=L;oaiLog('Runtime ready');return L}
 
-async function oaiDownload(){if(OAI.busy)return;OAI.busy=true;OAI.ab=new AbortController();try{
-  try{await navigator.storage.persist()}catch(e){}
-  const L=await oaiLib();oaiLog('Finding the model file…');
-  let R=null,src=null,url=null;
-  /* v12.50: Google's web guide uses the web build (gemma-4-E2B-it-web.litertlm). The -gpu file is for native apps and gave only blank lines in WebGPU. */
-  const WEB='https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it-web.litertlm';
-  try{const h=await fetch(WEB,{method:'HEAD',signal:OAI.ab.signal});if(h.ok||h.status===405){url=WEB;src={url:WEB}}else oaiLog('Web build not found ('+h.status+')')}catch(e){oaiLog('Web build check failed: '+(e.message||e))}
-  if(!url)for(const f of ['/gemma-4-E2B-it-web.litertlm','/gemma-4-E2B-it-gpu.litertlm','']){try{R=await L.resolveModel(OAI.REPO+f,{backend:L.Backend.GPU,signal:OAI.ab.signal});src=R.model;url=typeof src==='string'?src:src&&src.url;
-    if(url){const h=await fetch(url,{method:'HEAD',signal:OAI.ab.signal}).catch(()=>null);if(h&&!h.ok&&h.status!==405){oaiLog('Not found: '+(f||'auto')+' ('+h.status+')');url=null;continue}break}}catch(e){oaiLog('Not available: '+(f||'auto')+' · '+(e.message||e))}}
-  if(!url)throw new Error('could not resolve the model file');oaiLog('File: '+url.split('/').pop().split('?')[0]);
-  const r=await fetch(url,{signal:OAI.ab.signal});if(!r.ok)throw new Error('download HTTP '+r.status);
-  const tot=+r.headers.get('content-length')||(src&&src.size)||0;await oaiTx('c','readwrite',s=>s.clear());await oaiTx('m','readwrite',s=>s.put({done:false,size:tot,url},'model'));
-  const rd=r.body.getReader();let buf=[],bl=0,n=0,got=0,t0=Date.now();
-  const flush=async()=>{if(!bl)return;const b=new Blob(buf);buf=[];bl=0;const k=n++;await oaiTx('c','readwrite',s=>s.put(b,k))};
-  for(;;){const{done,value}=await rd.read();if(done)break;buf.push(value);bl+=value.length;got+=value.length;if(bl>=OAI.CH)await flush();
-   OAI.st.dl={got,tot,sp:got/Math.max(1,(Date.now()-t0)/1000)};if(!(got%(8<<20)<value.length))continue;oaiPaintDl()}
-  await flush();await oaiTx('m','readwrite',s=>s.put({done:true,size:got,n,url},'model'));OAI.st.dl=null;oaiLog('Downloaded '+gb(got)+' in '+Math.round((Date.now()-t0)/1000)+' s');toast('Offline AI model saved on this device')}
- catch(e){oaiLog('Download stopped: '+(e.name==='AbortError'?'cancelled':(e.message||e)))}finally{OAI.busy=false;oaiPaint()}}
+/* v12.51: one tap finds settings that work on this device.
+   Both of Google's web builds (-web, -gpu) are "Artisan" GPU builds; on the phone they gave only blank lines with the default settings.
+   The test now tries safe settings one by one, stops a try after a few seconds of blank output (no more 5-minute waits),
+   checks the answer is correct (2 + 3 = 5), and remembers the first setting that works. If no web-build setting works,
+   it downloads Google's standard build once (about 2.4 GB, Wi-Fi) and tries GPU, then CPU. */
+const OAI_HF='https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/';
+const OAI_URL={web:OAI_HF+'gemma-4-E2B-it-web.litertlm',std:OAI_HF+'gemma-4-E2B-it.litertlm'};
+const OAI_SIZE={web:2008432640,std:2588147712};
+const OAI_PLANS=[
+ {id:'w-scpu',file:'web',scpu:1,label:'Web build · CPU sampler'},
+ {id:'w-f32',file:'web',f32:1,label:'Web build · full precision'},
+ {id:'w-f32-scpu',file:'web',f32:1,scpu:1,label:'Web build · full precision + CPU sampler'},
+ {id:'s-gpu',file:'std',backend:'GPU',label:'Standard build · GPU'},
+ {id:'s-gpu-f32',file:'std',backend:'GPU',f32:1,label:'Standard build · GPU full precision'},
+ {id:'s-cpu',file:'std',backend:'CPU',label:'Standard build · CPU (slower, safest)'}];
+const OAI_PROBE='What is 2 + 3? Reply with only the number.';
+const OAI_OK=t=>/(^|[^0-9])5([^0-9]|$)|five|পাঁচ|৫/i.test(t||'');
+const oaiKind=m=>m&&m.done&&m.url?(/-(web|gpu)\.litertlm/i.test(m.url)?'web':'std'):null;
+function oaiSaved(){try{return localStorage.getItem('sys_oai_plan')||''}catch(e){return ''}}
+function oaiSave(id){try{id?localStorage.setItem('sys_oai_plan',id):localStorage.removeItem('sys_oai_plan')}catch(e){}}
+const oaiPlanLabel=id=>(OAI_PLANS.find(p=>p.id===id)||{}).label||'';
+async function oaiFree(e){if(OAI.eng){try{await OAI.eng.delete()}catch(x){}OAI.eng=null;OAI.engPlan=null}}
+
+async function oaiFetchModel(kind){
+ const url=OAI_URL[kind],need=OAI_SIZE[kind];OAI.ab=new AbortController();
+ const cn=navigator.connection;if(cn&&(cn.type==='cellular'||cn.saveData)){const e=new Error('This step downloads about '+gb(need)+'. Connect to Wi‑Fi, then tap “3 · Run the test” again.');e.name='NeedWifi';throw e}
+ try{await navigator.storage.persist()}catch(e){}
+ await oaiFree();await oaiTx('c','readwrite',s=>s.clear());await oaiTx('m','readwrite',s=>s.clear());
+ try{const e=await navigator.storage.estimate();if(e&&e.quota&&e.quota-(e.usage||0)<need+(150<<20)){const x=new Error('Not enough free storage: about '+gb(need)+' is needed, '+gb(e.quota-(e.usage||0))+' is free. Free some space on the phone, then try again.');x.name='NoSpace';throw x}}catch(e){if(e.name==='NoSpace')throw e}
+ oaiLog('Downloading '+url.split('/').pop()+' (about '+gb(need)+')…');
+ const r=await fetch(url,{signal:OAI.ab.signal});if(!r.ok)throw new Error('download HTTP '+r.status);
+ const hdr=+r.headers.get('content-length')||0,tot=hdr||need;
+ await oaiTx('m','readwrite',s=>s.put({done:false,size:tot,url},'model'));
+ const rd=r.body.getReader();let buf=[],bl=0,n=0,got=0,t0=Date.now();
+ const flush=async()=>{if(!bl)return;const b=new Blob(buf);buf=[];bl=0;const k=n++;await oaiTx('c','readwrite',s=>s.put(b,k))};
+ for(;;){const{done,value}=await rd.read();if(done)break;buf.push(value);bl+=value.length;got+=value.length;if(bl>=OAI.CH)await flush();
+  OAI.st.dl={got,tot,sp:got/Math.max(1,(Date.now()-t0)/1000)};if(!(got%(8<<20)<value.length))continue;oaiPaintDl()}
+ await flush();OAI.st.dl=null;
+ if(hdr&&got!==hdr)throw new Error('download incomplete ('+gb(got)+' of '+gb(hdr)+'). Tap again on Wi‑Fi.');
+ await oaiTx('m','readwrite',s=>s.put({done:true,size:got,n,url},'model'));
+ oaiLog('Downloaded '+gb(got)+' in '+Math.round((Date.now()-t0)/1000)+' s')}
+
+async function oaiDownload(kind){if(OAI.busy)return;OAI.busy=true;oaiPaint();try{
+  if(!kind){const sp=OAI_PLANS.find(p=>p.id===oaiSaved());kind=sp?sp.file:'web'}
+  await oaiLib();await oaiFetchModel(kind);toast('Offline AI model saved on this device')}
+ catch(e){oaiLog('Download stopped: '+(e.name==='AbortError'?'cancelled':(e.message||e)))}finally{OAI.st.dl=null;OAI.busy=false;oaiPaint()}}
 
 async function oaiBlob(){const m=await oaiMeta();if(!m||!m.done)throw new Error('download the model first');const parts=[];for(let i=0;i<m.n;i++){const b=await oaiTx('c','readonly',s=>s.get(i));if(!b)throw new Error('model piece '+i+' is missing: download again');parts.push(b)}return new Blob(parts)}
 
-async function oaiTest(){if(OAI.busy)return;OAI.busy=true;OAI.st.res=null;try{
-  if(!OAI.eng){const m=await oaiMeta();if(!m||!m.done)throw new Error('Download the model first (step 2).');if(!/-web\.litertlm/.test(m.url||''))throw new Error('The saved model is the wrong build for this app. Tap “2 · Download the model” once: it replaces the old file with the web build (about 2 GB).')}
-  const L=await oaiLib();let t=Date.now();
-  if(!OAI.eng){oaiLog('Loading the model into the GPU (can take a minute)…');const blob=await oaiBlob();OAI.eng=await L.Engine.create({model:blob,backend:L.Backend.GPU,mainExecutorSettings:{maxNumTokens:2048}});oaiLog('Model loaded in '+((Date.now()-t)/1000).toFixed(1)+' s')}
-  const qs=['In two sentences: what is the drug of choice for absence seizures, and why?','উত্তর বাংলায় দাও, দুই লাইনে: টিটেনাস টিকা (TT) গর্ভাবস্থায় কেন দেওয়া হয়?'];const out=[];
-  for(const q of qs){/* v12.48: the model's own defaults (v12.46's thinking/length settings gave only blank lines) */
-   const c=await OAI.eng.createConversation();let nlog=0;
-   OAI.live={q,a:''};oaiPaint();t=Date.now();let first=0,txt='',think='',st=null,shown=false;
-   let S2=c.sendMessageStreaming(q);if(S2&&typeof S2.then==='function')S2=await S2;
-   for await(const ch of S2){if(!shown){shown=true;try{oaiLog('first chunk: '+JSON.stringify(ch).slice(0,220))}catch(e){}}
-    if(nlog<20){nlog++;try{const t1=((ch&&ch.content)||[]).map(x=>x&&x.text||'').join('');if(nlog>1)OAI.log.push('  chunk '+nlog+': '+JSON.stringify(t1).slice(0,60))}catch(e){}}
-    const parts=typeof ch==='string'?[{type:'text',text:ch}]:(ch&&ch.content)||(ch&&ch.text!=null?[{type:'text',text:ch.text}]:[]);
-    for(const p of parts){const tx=typeof p==='string'?p:(p&&(p.text||p.thought||p.thinking))||'';if(!tx)continue;if(!first)first=Date.now();
-     if(p&&p.type&&p.type!=='text')think+=tx;else txt+=tx}
-    if(ch&&ch.executor_stats)st=ch.executor_stats;if(OAI.live){OAI.live.a=txt||(think?'(thinking…)':'');oaiPaintLive()}}
-   if(!txt.trim()&&!think.trim()){try{const H=await c.getHistory();const last=Array.isArray(H)?H[H.length-1]:H;oaiLog('history: '+JSON.stringify(last).slice(0,300));
-     const cs=last&&(last.content||last.parts);if(Array.isArray(cs))txt=cs.map(x=>typeof x==='string'?x:(x&&(x.text||x.thought))||'').join('');else if(typeof cs==='string')txt=cs}catch(e){oaiLog('history unavailable: '+(e.message||e))}}
-   const m=st&&st.metrics,l=st&&st.latencies_us,tps=m&&l&&l.plain_step_time?m.plain_steps/(l.plain_step_time/1e6):null;
-   out.push({q,a:(txt||think).trim(),think:!txt&&!!think,ttft:((first||Date.now())-t)/1000,tps,secs:(Date.now()-t)/1000,st});oaiLog('Answer in '+((Date.now()-t)/1000).toFixed(1)+' s'+(tps?' · '+tps.toFixed(1)+' tokens/s':''))}
-  OAI.live=null;
-  OAI.st.res=out}
- catch(e){oaiLog('Test failed: '+(e.message||e));OAI.st.res=[{q:'error',a:String(e&&e.stack||e).slice(0,600)}]}finally{OAI.busy=false;oaiPaint()}}
+async function oaiEngine(p,L){if(OAI.eng&&OAI.engPlan===p.id)return OAI.eng;await oaiFree();
+ const B=L.Backend||{},AD=L.ActivationDataType||{FLOAT32:0};
+ const cfg={model:await oaiBlob(),mainExecutorSettings:{maxNumTokens:1024}};
+ if(p.backend){if(B[p.backend]==null)throw new Error('this runtime has no '+p.backend+' backend');cfg.backend=B[p.backend]}
+ if(p.f32)cfg.activationDataType=AD.FLOAT32;
+ if(p.scpu){if(B.CPU==null)throw new Error('this runtime has no CPU sampler');cfg.mainExecutorSettings.samplerBackend=B.CPU}
+ const t=Date.now();oaiLog('Loading: '+p.label+'…');
+ OAI.eng=await L.Engine.create(cfg);OAI.engPlan=p.id;oaiLog('Loaded in '+((Date.now()-t)/1000).toFixed(1)+' s');return OAI.eng}
 
-async function oaiDelete(){try{if(OAI.eng){await OAI.eng.delete();OAI.eng=null}await oaiTx('c','readwrite',s=>s.clear());await oaiTx('m','readwrite',s=>s.clear());oaiLog('Model deleted from this device');toast('Offline AI model deleted')}catch(e){oaiLog('Delete failed: '+(e.message||e))}oaiPaint()}
+/* Asks one question. Stops early on blank output, on stop(text), on a time limit, or on too much text. */
+async function oaiAsk(eng,q,o){o=o||{};const c=await eng.createConversation();const t0=Date.now();let first=0,txt='',n=0,st=null,why='done',dog=null;
+ OAI.live={q,a:''};oaiPaint();
+ try{dog=setTimeout(()=>{why='time';try{c.cancel()}catch(e){}},((o.max||120)+30)*1000);
+  let S=c.sendMessageStreaming?c.sendMessageStreaming(q):c.sendMessageStream(q);if(S&&typeof S.then==='function')S=await S;
+  for await(const ch of S){n++;
+   const cs=ch&&ch.content,parts=typeof ch==='string'?[ch]:Array.isArray(cs)?cs:typeof cs==='string'?[cs]:(ch&&ch.text!=null)?[ch.text]:[];
+   for(const p of parts){const tx=typeof p==='string'?p:(p&&(p.text||p.thought||p.thinking))||'';if(tx){txt+=tx;if(!first&&tx.trim())first=Date.now()}}
+   if(ch&&ch.executor_stats)st=ch.executor_stats;
+   if(n<=3){try{oaiLog('  chunk '+n+': '+JSON.stringify(ch).slice(0,160))}catch(e){}}
+   if(OAI.live){OAI.live.a=txt.trim();oaiPaintLive()}
+   const secs=(Date.now()-t0)/1000;
+   if(!txt.trim()&&(n>=(o.blank||24)||(n>1&&secs>(o.blankSecs||40)))){why='blank';break}
+   if(o.stop&&o.stop(txt)){why='enough';break}
+   if(secs>(o.max||120)){why='time';break}
+   if(txt.length>(o.maxChars||1500)){why='long';break}}}
+ catch(e){if(why!=='time')throw e}
+ finally{clearTimeout(dog);OAI.live=null;try{await c.delete()}catch(e){}}
+ const secs=(Date.now()-t0)/1000,ttft=((first||Date.now())-t0)/1000;
+ const m=st&&st.metrics,l=st&&st.latencies_us;let tps=m&&l&&l.plain_step_time?m.plain_steps/(l.plain_step_time/1e6):null;
+ if(!tps&&n>4&&secs>ttft)tps=(n-1)/(secs-ttft);
+ return {q,a:txt.trim(),why,n,ttft,secs,tps,st}}
+
+async function oaiTest(){if(OAI.busy)return;OAI.busy=true;OAI.st.res=null;OAI.st.good=null;OAI.st.tries=[];oaiPaint();let wl=null;try{
+  try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+  const L=await oaiLib();
+  let order=navigator.gpu?OAI_PLANS.slice():OAI_PLANS.filter(p=>p.backend==='CPU');
+  if(!navigator.gpu)oaiLog('No WebGPU in this app: only the CPU setting can work here.');
+  let have=oaiKind(await oaiMeta());
+  if(have)order=order.filter(p=>p.file===have).concat(order.filter(p=>p.file!==have));
+  const sp=order.find(p=>p.id===oaiSaved());if(sp)order=[sp].concat(order.filter(p=>p!==sp));
+  let good=null;
+  for(const p of order){const T={label:p.label,res:'trying…'};OAI.st.tries.push(T);oaiPaint();
+   try{if(have!==p.file){T.res='downloading the '+(p.file==='std'?'standard':'web')+' build (one time)…';oaiPaint();have=null;await oaiFetchModel(p.file);have=p.file;T.res='trying…';oaiPaint()}
+    const eng=await oaiEngine(p,L);
+    const r=await oaiAsk(eng,OAI_PROBE,{blank:24,blankSecs:40,max:90,maxChars:200,stop:t=>OAI_OK(t)||t.trim().length>60});
+    const ok=OAI_OK(r.a);
+    T.res=ok?'works ✓':r.why==='blank'?'blank lines ✗':r.a?'wrong answer ✗':'no answer ✗';
+    oaiLog(p.label+': '+T.res+' · '+JSON.stringify(r.a.slice(0,60))+' · '+r.n+' chunks · '+r.secs.toFixed(1)+' s');
+    if(ok){good=p;break}}
+   catch(e){if(e&&(e.name==='AbortError'||e.name==='NeedWifi'||e.name==='NoSpace')){T.res='stopped';throw e}
+    T.res='error ✗';oaiLog(p.label+' error: '+(e&&e.message||e));await oaiFree()}
+   oaiPaint()}
+  if(!good){oaiSave('');await oaiFree();throw new Error('No setting worked on this device. Tap “Copy details” and send them to Claude.')}
+  oaiSave(good.id);OAI.st.good=good.label;oaiLog('Saved working setting: '+good.label);
+  const qs=['In two sentences: what is the drug of choice for absence seizures, and why?','উত্তর বাংলায় দাও, দুই লাইনে: টিটেনাস টিকা (TT) গর্ভাবস্থায় কেন দেওয়া হয়?'];const out=[];
+  for(const q of qs){const r=await oaiAsk(OAI.eng,q,{blank:40,blankSecs:60,max:150,maxChars:1200});out.push(r);oaiLog('Answer in '+r.secs.toFixed(1)+' s'+(r.tps?' · about '+r.tps.toFixed(1)+' tokens/s':''))}
+  OAI.st.res=out;toast('Offline AI works on this device')}
+ catch(e){oaiLog('Test stopped: '+(e.name==='AbortError'?'cancelled':(e.message||e)));OAI.st.res=[{q:'error',a:e.name==='AbortError'?'Cancelled.':String(e&&e.message||e).slice(0,600)}]}
+ finally{OAI.st.dl=null;try{wl&&wl.release()}catch(e){}OAI.busy=false;oaiPaint()}}
+
+async function oaiDelete(){try{if(OAI.eng){await OAI.eng.delete();OAI.eng=null;OAI.engPlan=null}await oaiTx('c','readwrite',s=>s.clear());await oaiTx('m','readwrite',s=>s.clear());oaiLog('Model deleted from this device');toast('Offline AI model deleted')}catch(e){oaiLog('Delete failed: '+(e.message||e))}oaiPaint()}
 
 function oaiInner(){const d=OAI.st.dl,R=OAI.st.res;
  return `<p class="sm">Runs Gemma 4 E2B (Google, free licence) inside this device, with no internet and no limits. First this is only a test: does it run here, and how fast?</p>
  <button class="btn w" style="margin-top:10px" data-act="oaiCheck">1 · Check this device</button>${OAI.st.chk?`<pre class="oai-pre">${esc(OAI.st.chk)}</pre>`:''}
- <button class="btn w" style="margin-top:8px" data-act="oaiDl"${OAI.busy?' disabled':''}>2 · Download the model (about 2 GB, use Wi‑Fi; replaces an old one)</button>
+ <button class="btn w" style="margin-top:8px" data-act="oaiDl"${OAI.busy?' disabled':''}>2 · Download the model (about 2 GB, Wi‑Fi; step 3 also does this by itself)</button>
  ${OAI.live?`<div class="oai-r" id="oailive"><p class="sm">${esc(OAI.live.q)}</p><p>${esc(OAI.live.a)||'<span class="spin"></span>'}</p></div>`:''}<div id="oaidl">${d?oaiDlHTML():''}</div>${d&&OAI.busy?'<button class="btn gh w sm2" style="margin-top:6px" data-act="oaiStop">Cancel download</button>':''}
- <button class="btn go w" style="margin-top:8px" data-act="oaiTest"${OAI.busy?' disabled':''}>3 · Run the test (works offline)</button>
- ${R?R.map(x=>x.q==='error'?`<pre class="oai-pre red">${esc(x.a)}</pre>`:`<div class="oai-r"><p class="sm">${esc(x.q)}</p><p>${esc(x.a)||'<i>(no text)</i>'}</p><p class="sm">First word after ${x.ttft.toFixed(1)} s · whole answer ${x.secs.toFixed(1)} s${x.tps?` · ${x.tps.toFixed(1)} tokens a second`:''}${x.think?' · (only thinking text came back)':''}</p></div>`).join(''):''}
+ <button class="btn go w" style="margin-top:8px" data-act="oaiTest"${OAI.busy?' disabled':''}>3 · Run the test (finds a working setting by itself)</button>
+ ${OAI.st.tries&&OAI.st.tries.length?`<pre class="oai-pre">${esc(OAI.st.tries.map((t,i)=>(i+1)+'. '+t.label+' — '+t.res).join('\n'))}</pre>`:''}${OAI.st.good?`<p class="sm" style="margin-top:6px">Working setting: <b>${esc(OAI.st.good)}</b> (saved on this device)</p>`:''}
+ ${R?R.map(x=>x.q==='error'?`<pre class="oai-pre red">${esc(x.a)}</pre>`:`<div class="oai-r"><p class="sm">${esc(x.q)}</p><p>${esc(x.a)||'<i>(no text)</i>'}</p><p class="sm">First word after ${x.ttft.toFixed(1)} s · whole answer ${x.secs.toFixed(1)} s${x.tps?` · ${x.tps.toFixed(1)} tokens a second`:''}${x.why==='time'||x.why==='long'?' · (cut short)':''}</p></div>`).join(''):''}
  ${OAI.log.length?`<details class="hint"><summary>Details for Claude (${OAI.log.length})</summary><pre class="oai-pre">${esc(OAI.log.join('\n'))}</pre><button class="btn gh sm2" data-act="oaiCopy">Copy details</button></details>`:''}
  <button class="btn gh w sm2" style="margin-top:10px" data-act="oaiDel">Delete the model from this device</button>`}
 function oaiDlHTML(){const d=OAI.st.dl;if(!d)return '';const p=d.tot?d.got/d.tot:0;return `<div class="bar" style="margin-top:8px"><i style="width:${(p*100).toFixed(1)}%"></i></div><p class="sm" style="margin-top:4px">${gb(d.got)}${d.tot?' of '+gb(d.tot):''} · ${(d.sp/1048576).toFixed(1)} MB/s</p>`}
@@ -5353,7 +5419,7 @@ function oaiPaint(){const e=document.querySelector('#sec_oai .secp');if(e)e.inne
 const oaiSec=()=>sec('oai','Offline AI · test','Gemma 4 E2B',oaiInner());
 {const _sy2=V.system;V.system=p=>{const parts=v15Parts(_sy2(p)),i=parts.findIndex(e=>v15Id(e)==='beru');const t=document.createElement('template');t.innerHTML=oaiSec();parts.splice(i<0?1:i+1,0,t.content.firstElementChild);return v15Join(parts)}}
 Object.assign(A,{oaiCheck:()=>oaiCheck(),oaiDl:()=>{oaiDownload()},oaiStop:()=>{try{OAI.ab&&OAI.ab.abort()}catch(e){}},oaiTest:()=>{oaiTest()},oaiDel:()=>confirmBox('Delete the offline AI model (about 2 GB) from this device?',oaiDelete),
- oaiCopy:()=>{const t=['THE SYSTEM v'+APPV+' offline AI test',OAI.st.chk||'',OAI.log.join('\n'),JSON.stringify((OAI.st.res||[]).map(x=>({q:x.q.slice(0,40),ttft:x.ttft,secs:x.secs,tps:x.tps,think:x.think,a:(x.a||'').slice(0,120),stats:x.st})))].join('\n\n');try{navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy failed'))}catch(e){toast('Copy failed')}}});
+ oaiCopy:()=>{const t=['THE SYSTEM v'+APPV+' offline AI test',OAI.st.chk||'',(OAI.st.tries||[]).map(x=>x.label+': '+x.res).join('\n'),OAI.log.join('\n'),JSON.stringify((OAI.st.res||[]).map(x=>({q:x.q.slice(0,40),ttft:x.ttft,secs:x.secs,tps:x.tps,think:x.think,a:(x.a||'').slice(0,120),stats:x.st})))].join('\n\n');try{navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy failed'))}catch(e){toast('Copy failed')}}});
 
 /* ---------- BOOT ---------- */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='A')return;const f=A[el.dataset.act];if(f){e.preventDefault();try{const r=f(el.dataset,el);if(r&&r.catch)r.catch(err=>sysPop('<p class="red">'+esc(err.message||err)+'</p>','Error'))}catch(err){sysPop('<p class="red">'+esc(err.message||err)+'</p>','Error')}}});
