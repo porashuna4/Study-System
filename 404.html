@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agents</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tajOoM5+/x3NMi6xO+uZiyfeyN5BIgh5FPPK0MZLv+4='; style-src 'unsafe-inline'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<style>body{font:18px system-ui;margin:0;min-height:100vh;display:grid;place-items:center;background:#10151d;color:#e9eef5;text-align:center}a{color:#8ec5ff}</style></head><body><p id="t">Opening Agents…</p>
+<script>(async()=>{const B='/Study-System/agents/',t=document.getElementById('t');if(!location.pathname.startsWith(B)){t.textContent='This page does not exist.';return}
+try{const r=await navigator.serviceWorker.register(B+'sw.js',{scope:B,updateViaCache:'none'});const w=r.active||r.waiting||r.installing;if(w&&w.state!=='activated')await Promise.race([new Promise(ok=>w.addEventListener('statechange',()=>w.state==='activated'&&ok())),new Promise(ok=>setTimeout(ok,8000))])}catch(e){}
+location.replace(B+location.hash)})()</script></body></html>

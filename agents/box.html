@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'; webrtc 'block'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer"><title>box</title></head><body>
+<script>
+/* A closed box for code and pages that an agent wrote: no internet, no access to the app. It only works inside a sandboxed frame. */
+(function(){
+ if(self.origin!=='null'||window===window.top)return;
+ function show(x){try{return typeof x==='string'?x:JSON.stringify(x,null,1)}catch(e){return String(x)}}
+ async function on(e){if(e.source!==window.parent||!e.data)return;const d=e.data;
+  if(d.t==='html'){window.removeEventListener('message',on);document.open();document.write(String(d.html));document.close();return}
+  if(d.t==='run'){const out=[];['log','info','warn','error'].forEach(k=>{console[k]=(...a)=>{if(out.length<500)out.push(a.map(show).join(' '))}});
+   try{const F=Object.getPrototypeOf(async function(){}).constructor;const r=await new F(String(d.code))();if(r!==undefined)out.push(show(r));window.parent.postMessage({id:d.id,ok:true,out:out.join('\n').slice(0,20000)},'*')}
+   catch(x){out.push('Error: '+(x&&x.message||x));window.parent.postMessage({id:d.id,ok:false,out:out.join('\n').slice(0,20000)},'*')}}}
+ window.addEventListener('message',on);window.parent.postMessage({ready:true},'*');
+})();
+</script></body></html>
