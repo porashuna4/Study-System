@@ -62,7 +62,7 @@ const memHost=id=>{const p='mem/'+id+'.json',get=()=>(store.json(p)||{}).items||
  list:async()=>get(),add:async t=>{const o={id:uid(),ts:Date.now(),text:String(t).slice(0,1000)};store.put(p,{items:[...get(),o].slice(-200)});return o},del:async i=>{store.put(p,{items:get().filter(x=>x.id!==i)},{gone:[i]})}}};
 const fileHost=id=>{const pre='files/'+id+'/';return{
  list:async()=>store.list(pre),
- read:async n=>{const p=String(n).startsWith('files/')?String(n):pre+cleanName(n);if(!p.startsWith(pre))throw new Error('This file belongs to another agent.');if(/\.(pdf|docx?|xlsx?|pptx?|zip|png|jpe?g|gif|webp|mp[34])$/i.test(p))throw new Error('This kind of file can only be read by a background job. Ask Miraz to switch on "Background".');return store.text(p)},
+ read:async n=>{const p=String(n).startsWith('files/')?String(n):pre+cleanName(n);if(!p.startsWith(pre))throw new Error('This file belongs to another agent.');if(/\.(pdf|docx?|xlsx?|pptx?|zip|png|jpe?g|gif|webp|mp[34])$/i.test(p))throw new Error('This kind of file can only be read by a background job. Ask the user to switch on "Background".');return store.text(p)},
  write:async(n,t)=>{const p=pre+cleanName(n),b=new TextEncoder().encode(String(t));if(b.length>5242880)throw new Error('The file is bigger than 5 MB.');return store.set(p,b64(b))}}};
 function taskSave(t){const o={repeat:'daily',hour:8,on:true,...t,id:t.id||uid(),updated:Date.now()};store.put('tasks/'+o.id+'.json',o);timers();return o}
 function host(a){return{where:'device',mem:memHost(a.id),files:fileHost(a.id),
